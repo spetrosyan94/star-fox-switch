@@ -8,7 +8,7 @@ I cleared **Corneria** and **Meteo** on a 4 GB Switch and took the Arwing into *
 | --- | --- |
 | Corneria | Cleared the mission. In a separate Challenge run I measured about 30 FPS without generated frames. |
 | Meteo | Cleared Easy with 124 hits. On Normal, I measured 30 game FPS plus 30 generated frames per second over 20 seconds. |
-| Fichina | Flew and hit a target on Easy. I haven’t verified a full clear or sustained frame rate here. |
+| Fichina | Flew and hit a target on Easy. After resuming, I logged 1,200 game frames and 1,200 extra frames in about 40 seconds. I haven’t confirmed a full clear. |
 
 [**Read the test notes**](TESTS.md) · [Earlier Corneria footage](https://www.youtube.com/shorts/GLGyj8Ir8OU) · [NX Pilot](https://github.com/spetrosyan94/nx-pilot)
 

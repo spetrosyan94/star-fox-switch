@@ -11,7 +11,9 @@ For the P340 runs below, I used an overclock of **1785 MHz CPU, 921 MHz GPU and 
 | Meteo Normal, boot 4, frames 4801–5400 | 30.0 FPS average, slowest 30-frame stretch 29.99 FPS | 600 shown for 600 game frames | Roughly 60 output frames per second over 20 seconds. FSR averaged 5.13 ms per call. |
 | Corneria Challenge Normal, boot 6, frames 5401–6000 | 33.3 ms per game frame on average | 0 | The memory check skipped generation at 36 MiB free. It needs at least 48 MiB. FSR still ran on all 600 frames. |
 
-I counted additional frames in the runtime log. The game still updates at about 30 FPS. The two runs used different scenes, settings and revisions of the flight detector, so they don’t measure the cost of turning generation on. The 60 reading in a single Fichina screenshot needs a longer trace.
+**Fichina after resuming (P340, boot 8).** Across frames 30001–31200 I logged 1,200 game frames at 33.3 ms each on average and 1,200 extra frames shown. That’s about 60 output FPS over 40 seconds. The slowest 30-frame stretches in the two windows were 29.94 and 29.99 game FPS. Generation stayed off during the pause. The earlier window included a transition and only 544 extra frames per 600 game frames. I haven’t synchronized the camera footage to the log.
+
+I counted additional frames in the runtime log. The game still updates at about 30 FPS. The Meteo and Corneria runs used different scenes, settings and revisions of the flight detector, so they don’t measure the cost of turning generation on.
 
 ## Fixes and dead ends
 
