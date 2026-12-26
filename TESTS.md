@@ -1,6 +1,6 @@
 # What changed on a 4 GB Switch
 
-26 December 2026 · Star Fox v131072 · My Ounce2NX 0.1.7 builds · Handheld
+26 December 2026 · Star Fox v131072 · My Ounce2NX 0.1.7 and 0.1.7.1 builds · Handheld
 
 For the P340 runs below, I used an overclock of **1785 MHz CPU, 921 MHz GPU and 2400 MHz RAM**. These are my test conditions. I haven’t benchmarked stock clocks.
 
@@ -39,6 +39,12 @@ In my custom Ounce2NX build, open **Star Fox → Graphics**, save the changes an
 
 To return to the default resolution and shadow sizes, select 896×504 and 1024×512. The 522p ceiling can drop to about 489p with dynamic resolution. The upscaled target is separate from the scene resolution.
 
-**Mac tests only at the time of writing.** P341 adds Off, Gameplay and Full modes for frame generation. I checked 108 combinations on the host. Console validation is still pending.
+## Full frame generation (experimental)
+
+P341 added Off, Gameplay and Full. Gameplay is the default and limits generation to flight. Full also tries to generate frames in cutscenes. I checked 108 settings combinations on my Mac, then tested Full on Switch. I moved to Ounce2NX 0.1.7.1 in P342.
+
+- **Corneria, P342.** FSR ran on all 1,200 frames I sampled in the intro. No extra frames appeared in that stretch. In flight, I logged 600 extra frames for 600 game frames.
+- **Fichina, P343.** I fixed an issue that triggered frame generation in the menus before Fichina. The intro and the start of flight shared one 600-frame sample. I counted 569 extra frames, at least 132 of them before flight.
+- **Corneria, P344.** Two attempts to load Corneria in Challenge mode failed before frame generation started. The game requested 58 MiB with only 39 MiB and 26 MiB free, respectively.
 
 [Back to mission results](README.md)

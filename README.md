@@ -20,6 +20,8 @@ I cleared **Corneria** and **Meteo** on a 4 GB Switch and took the Arwing into *
 
 I added graphics controls to my Switch build of Ounce2NX. I can set a **928×522** ceiling, adjust local shadows and switch FSR and frame generation independently. The game reads the settings at launch.
 
+**Full frame generation is experimental.** I saw extra frames in the Fichina intro, but parts of the Corneria intro ran without them. I recommend **Gameplay** for now.
+
 I’m still testing memory limits, pause transitions and the rest of the campaign. This is a public test log. It contains no game files or playable build.
 
 [YouTube](https://www.youtube.com/channel/UCedwhebR-IMMd2aiYN-Iqrg) · [GBAtemp](https://gbatemp.net/members/solidhard1.829716/)
