@@ -54,3 +54,20 @@ I traced the extra 112 MiB allocation to a camera input texture in P351. In P352
 I flew into the city in the first run and stopped the other two at the intro. [Release notes and limitations](RELEASE-1.0.0.md)
 
 [Back to mission results](README.md)
+
+## Menu resolution and frame generation in 1.0.2 (P361)
+
+I tested Star Fox v131072 in handheld mode on a 4 GB Switch with the 928×522 preset, a 93.75% dynamic resolution floor, FSR, 1536×768 shadows and a texture limit of 512. I didn’t record clock speeds.
+
+| 3D scene | 1.0.1 control (Corneria) | 1.0.2 (Corneria and Fichina) |
+| --- | --- | --- |
+| Main menu | 870×489 | 928×522 |
+| Pause | 464×261–262 | 696×392 |
+| Flight samples | 870×489 | 870×489 |
+
+These are internal scene sizes. The capture stayed at 1280×720. The pause adjustment matches the configured scene dimensions and a half-scale pass. Other scenes with the same pattern could also be affected.
+
+- **Corneria, Challenge, Normal, Full.** In one intro sample I counted 510 extra frames over 600 game frames. On pause I counted zero over 600. After Continue, the game averaged 33.5 ms per frame, with 11 of 600 intervals over 40 ms. FSR ran 600 times and the display showed 600 extra frames.
+- **Fichina, Campaign, Easy.** I resumed twice, once with Gameplay and once with Full. With Gameplay I counted 375 FSR passes and 367 extra frames across two sampling windows that included flight. With Full, the engine requested generation for 269 of 292 detected cutscene frames. The gap matches the 24-frame startup threshold. Requests alone don’t confirm display. The flight samples differed in length, so I can’t rank the modes by performance.
+
+Full now checks for 112 MiB free before startup. After initialization it credits up to 16 MiB based on the change in process memory use. I haven’t isolated the effect on input latency or GPU cost.

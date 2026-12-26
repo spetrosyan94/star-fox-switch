@@ -12,9 +12,11 @@ git -C "$repo" archive "$base" -- . ':!games/*' | tar -xf - -C "$out"
 git -C "$repo" archive "$base" -- games/local.ini.template | tar -xf - -C "$out"
 mkdir -p "$out/ports/star-fox"
 cp "$here/test.sh" "$out/ports/star-fox/"
+cp "$here/check-budget.c" "$out/ports/star-fox/"
 (
     cd "$out"
     git apply --no-index --whitespace=error "$here/runtime.patch"
+    git apply --no-index --whitespace=error "$here/display.patch"
     test -f games/star-fox/profile.ini
 )
 trap - EXIT

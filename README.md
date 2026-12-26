@@ -22,11 +22,11 @@ I added graphics controls to my Switch build of Ounce2NX. I can set a **928×522
 
 **Full frame generation is experimental.** I saw extra frames in the Fichina intro, but parts of the Corneria intro ran without them. I recommend **Gameplay** for now.
 
-## Version 1.0.1
+## Version 1.0.2
 
-[Download the source patch and checksums](https://github.com/spetrosyan94/star-fox-switch/releases/tag/1.0.1) · [Release notes](RELEASE-1.0.1.md) · [Ounce2NX PR #224](https://github.com/traumzip/Ounce2NX/pull/224)
+[Download the source patch and checksums](https://github.com/spetrosyan94/star-fox-switch/releases/tag/1.0.2) · [Release notes](RELEASE-1.0.2.md) · [Ounce2NX PR #224](https://github.com/traumzip/Ounce2NX/pull/224)
 
-I added a separate build and checks for all seven modules. The flight results above are from earlier builds. See [1.0.0](RELEASE-1.0.0.md) for the Corneria loading fix and graphics settings.
+I raised the resolution behind the main menu and pause screen and adjusted the memory check for Full frame generation. I tested both changes in Corneria and Fichina. The mission results at the top are from earlier builds.
 
 ## Build Star Fox v131072
 
