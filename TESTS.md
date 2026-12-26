@@ -1,0 +1,42 @@
+# What changed on a 4 GB Switch
+
+26 December 2026 · Star Fox v131072 · My Ounce2NX 0.1.7 builds · Handheld
+
+For the P340 runs below, I used an overclock of **1785 MHz CPU, 921 MHz GPU and 2400 MHz RAM**. These are my test conditions. I haven’t benchmarked stock clocks.
+
+## Where the extra frames come from
+
+| P340 run | Game timing | Generated frames | What I saw |
+| --- | --- | --- | --- |
+| Meteo Normal, boot 4, frames 4801–5400 | 30.0 FPS average, slowest 30-frame stretch 29.99 FPS | 600 shown for 600 game frames | Roughly 60 output frames per second over 20 seconds. FSR averaged 5.13 ms per call. |
+| Corneria Challenge Normal, boot 6, frames 5401–6000 | 33.3 ms per game frame on average | 0 | The memory check skipped generation at 36 MiB free. It needs at least 48 MiB. FSR still ran on all 600 frames. |
+
+I counted additional frames in the runtime log. The game still updates at about 30 FPS. The two runs used different scenes, settings and revisions of the flight detector, so they don’t measure the cost of turning generation on. The 60 reading in a single Fichina screenshot needs a longer trace.
+
+## Fixes and dead ends
+
+- **Training, P114.** A 32 MiB allocation failed as the arena appeared. I cut the initial render target reservation from 960×540 to 768×432, keeping the scene at 720×405. I could finally steer in training.
+- **FSR, P226.** Trimming a buffer saved 13.9 MiB. Upscaling still took 4.92 ms per call. The saving was in memory.
+- **Shadows, P227.** An early attempt to enlarge the atlas failed on a 34 MiB request with 21 MiB left. I later verified a 1536×768 local shadow atlas in P337.
+- **Resume, P337.** After changing the streaming allocator selection, I could resume to the map and fly in Meteo. A detector that looked for Corneria’s scenery missed Meteo. I switched to checking for flight activity across scenes in P340. Transitions can still trigger it briefly.
+
+- **Corneria, P340.** Two runs failed to load under memory pressure. At 928×522 with 1536×768 shadows I still hit that limit. The successful boot 6 sample used 896×504 and 1024×512 shadows.
+
+## Changing settings on the console
+
+In my custom Ounce2NX build, open **Star Fox → Graphics**, save the changes and relaunch the game. I verified that the runtime read back all six settings in P324. I used this quality profile in P337.
+
+| Control | Tested setting | Other options |
+| --- | --- | --- |
+| Resolution ceiling | 928×522 | 896×504 or 832×468 |
+| Dynamic resolution floor | 93.75% | 87.5% or Off (100%) |
+| Local shadows | 1536×768 | 1024×512 |
+| Texture size limit | 512 | 256 tested separately |
+| FSR 1 with RCAS sharpening | On | Off |
+| Frame generation | On | Off |
+
+To return to the default resolution and shadow sizes, select 896×504 and 1024×512. The 522p ceiling can drop to about 489p with dynamic resolution. The upscaled target is separate from the scene resolution.
+
+**Mac tests only at the time of writing.** P341 adds Off, Gameplay and Full modes for frame generation. I checked 108 combinations on the host. Console validation is still pending.
+
+[Back to mission results](README.md)
