@@ -22,11 +22,23 @@ I added graphics controls to my Switch build of Ounce2NX. I can set a **928×522
 
 **Full frame generation is experimental.** I saw extra frames in the Fichina intro, but parts of the Corneria intro ran without them. I recommend **Gameplay** for now.
 
-## Version 1.0.0
+## Version 1.0.1
 
-[Download the source patch and checksums](https://github.com/spetrosyan94/star-fox-switch/releases/tag/1.0.0) · [Read the release notes and plans](RELEASE-1.0.0.md)
+[Download the source patch and checksums](https://github.com/spetrosyan94/star-fox-switch/releases/tag/1.0.1) · [Release notes](RELEASE-1.0.1.md) · [Ounce2NX PR #224](https://github.com/traumzip/Ounce2NX/pull/224)
 
-I fixed a Corneria loading failure by skipping an unused 112 MiB camera allocation. The patch targets Star Fox v131072 and Ounce2NX v0.1.7.1. You need your own game data and shader packs. The archive includes build instructions. This repository contains no game files or playable build.
+I added a separate build and checks for all seven modules. The flight results above are from earlier builds. See [1.0.0](RELEASE-1.0.0.md) for the Corneria loading fix and graphics settings.
+
+## Build Star Fox v131072
+
+Use the release ZIP or this repository. You need a Git clone of Ounce2NX containing v0.1.7.1, your own game data and matching shader packs. From the Star Fox directory, run these commands with the path to your Ounce2NX clone.
+
+```sh
+fox=$(bash ports/star-fox/prepare.sh /path/to/Ounce2NX) && cd "$fox" && bash ports/star-fox/test.sh
+```
+
+The script exports commit `26325aa` into a fresh temporary directory. Save your work before that directory expires. The checks require Python 3 and a C compiler. Keep the output separate from other games.
+
+Follow `docs/building.md` in the export to build the shader tools, runtime and settings app. Keep `games/star-fox/profile.ini` and configure `local.ini` as described in `docs/profile.md`. See `docs/usage.md` for shader preparation and installation. Back up your runtime, settings app and profile together before updating. Restore all three to roll back.
 
 [YouTube](https://www.youtube.com/channel/UCedwhebR-IMMd2aiYN-Iqrg) · [GBAtemp](https://gbatemp.net/members/solidhard1.829716/)
 
