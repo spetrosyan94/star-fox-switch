@@ -47,4 +47,10 @@ P341 added Off, Gameplay and Full. Gameplay is the default and limits generation
 - **Fichina, P343.** I fixed an issue that triggered frame generation in the menus before Fichina. The intro and the start of flight shared one 600-frame sample. I counted 569 extra frames, at least 132 of them before flight.
 - **Corneria, P344.** Two attempts to load Corneria in Challenge mode failed before frame generation started. The game requested 58 MiB with only 39 MiB and 26 MiB free, respectively.
 
+## Corneria loading in 1.0.0 (P352)
+
+I traced the extra 112 MiB allocation to a camera input texture in P351. In P352, all three Challenge runs on Normal reached the intro. The first two logs showed no attempt to initialize the Navi input texture. In the third run, the patch skipped that step. All three runs completed the 58 MiB request that failed in P344.
+
+I flew into the city in the first run and stopped the other two at the intro. [Release notes and limitations](RELEASE-1.0.0.md)
+
 [Back to mission results](README.md)

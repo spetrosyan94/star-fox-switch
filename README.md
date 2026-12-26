@@ -22,7 +22,11 @@ I added graphics controls to my Switch build of Ounce2NX. I can set a **928×522
 
 **Full frame generation is experimental.** I saw extra frames in the Fichina intro, but parts of the Corneria intro ran without them. I recommend **Gameplay** for now.
 
-I’m still testing memory limits, pause transitions and the rest of the campaign. This is a public test log. It contains no game files or playable build.
+## Version 1.0.0
+
+[Download the source patch and checksums](https://github.com/spetrosyan94/star-fox-switch/releases/tag/1.0.0) · [Read the release notes and plans](RELEASE-1.0.0.md)
+
+I fixed a Corneria loading failure by skipping an unused 112 MiB camera allocation. The patch targets Star Fox v131072 and Ounce2NX v0.1.7.1. You need your own game data and shader packs. The archive includes build instructions. This repository contains no game files or playable build.
 
 [YouTube](https://www.youtube.com/channel/UCedwhebR-IMMd2aiYN-Iqrg) · [GBAtemp](https://gbatemp.net/members/solidhard1.829716/)
 
